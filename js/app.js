@@ -4,7 +4,7 @@ const TOTAL_QUESTIONS = 12;
 const sections = ["home","host-panel","join-panel","player-lobby","host-game","player-game","result-panel"];
 const cfg = window.EXPLORE_SLEEP_CONFIG;
 const client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey);
-let session=null,channel=null,state=null,busy=false;
+let session=null,channel=null,state=null,busy=false,lastCelebratedQuestion=null,resultAnimated=false;
 function show(id){sections.forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
 function save(){if(session)localStorage.setItem("exploreSleepSession",JSON.stringify(session));}
 function load(){try{return JSON.parse(localStorage.getItem("exploreSleepSession")||"null")}catch{return null}}
@@ -23,11 +23,19 @@ function podiumMarkup(players){
   return '<div class="podium-person '+x.cls+'">'+(rank===1?'<div class="podium-crown">✦ ✦ ✦</div>':'<div class="podium-crown">&nbsp;</div>')+'<div class="podium-avatar">'+initial+'</div><div class="podium-name">'+escapeHtml(p.nickname)+'</div><div class="podium-score">'+p.score+' points</div><div class="podium-step">'+rank+'</div></div>';
  }).join("");
 }
+function celebratePlayer(){
+ const old=document.querySelector(".player-celebration");if(old)old.remove();
+ const burst=document.createElement("div");burst.className="player-celebration";burst.setAttribute("aria-hidden","true");
+ const colors=["#ff927f","#d8f36a","#9bdce5","#c8bbff","#f5c66d"];
+ for(let i=0;i<34;i++){const bit=document.createElement("i");const x=8+Math.random()*84,dx=(Math.random()-.5)*230,dy=150+Math.random()*360;bit.style.setProperty("--x",x+"%");bit.style.setProperty("--dx",dx+"px");bit.style.setProperty("--dy",dy+"px");bit.style.setProperty("--c",colors[i%colors.length]);bit.style.setProperty("--d",(Math.random()*.22)+"s");burst.appendChild(bit);}
+ document.body.appendChild(burst);window.setTimeout(()=>burst.remove(),1800);
+}
 function sourceMarkup(q){return q.source_url&&q.source_label?'<a href="'+escapeHtml(q.source_url)+'" target="_blank" rel="noopener noreferrer">Source : '+escapeHtml(q.source_label)+' ↗</a>':"";}
 function render(){
  if(!state)return;
  if(state.room.status==="finished"){
   $("final-podium").innerHTML=podiumMarkup(state.players);
+  if(!resultAnimated){$("final-podium").classList.add("podium-enter");resultAnimated=true;}
   $("final-leaderboard").innerHTML=rankMarkup(state.players.slice(3),4);
   show("result-panel");return;
  }
@@ -75,6 +83,8 @@ function renderPlayerGame(){
  $("player-waiting").hidden=!answered||state.room.answer_revealed;
  $("player-feedback").classList.toggle("hidden",!state.room.answer_revealed);
  if(state.room.answer_revealed){
+  const questionKey=state.room.current_question_index;
+  if(state.my_answer?.is_correct&&lastCelebratedQuestion!==questionKey){lastCelebratedQuestion=questionKey;celebratePlayer();}
   $("player-feedback").innerHTML=(state.my_answer?.is_correct?'<strong>Bonne réponse !</strong> ':'<strong>La bonne réponse était '+String.fromCharCode(65+q.correct_index)+'.</strong> ')+escapeHtml(q.explanation)+sourceMarkup(q);
  }
 }
