@@ -34,9 +34,7 @@ function sourceMarkup(q){return q.source_url&&q.source_label?'<a href="'+escapeH
 function render(){
  if(!state)return;
  if(state.room.status==="finished"){
-  $("final-podium").innerHTML=podiumMarkup(state.players);
-  if(!resultAnimated){$("final-podium").classList.add("podium-enter");resultAnimated=true;}
-  $("final-leaderboard").innerHTML=rankMarkup(state.players.slice(3),4);
+  if(!resultAnimated){$("final-podium").innerHTML=podiumMarkup(state.players);$("final-leaderboard").innerHTML=rankMarkup(state.players.slice(3),4);$("final-podium").classList.add("podium-enter");resultAnimated=true;}
   show("result-panel");return;
  }
  if(state.role==="host"){
