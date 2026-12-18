@@ -45,7 +45,7 @@ async function stateFor(roomId: string, token: string) {
   if (room.current_question_index >= 0) {
     const { data: q } = await db.from("es_questions").select("*").eq("sort_order", room.current_question_index + 1).maybeSingle();
     if (q) {
-      question = { id: q.id, category: q.category, prompt: q.prompt, options: q.options, duration_seconds: q.duration_seconds,
+      question = { id: q.id, category: q.category, prompt: q.prompt, options: q.options, duration_seconds: q.duration_seconds, source_label: q.source_label, source_url: q.source_url,
         ...(role === "host" || room.answer_revealed ? { correct_index: q.correct_index, explanation: q.explanation } : {}) };
       const { count } = await db.from("es_answers").select("*", { count: "exact", head: true }).eq("room_id", roomId).eq("question_id", q.id);
       answerCount = count ?? 0;
@@ -123,7 +123,7 @@ Deno.serve(async (req: Request) => {
     } else if (action === "next") {
       if (role !== "host") throw new Error("Action réservée à l'animateur.");
       if (room.status !== "running") throw new Error("La partie n'est pas en cours.");
-      if (room.current_question_index >= 14) {
+      if (room.current_question_index >= 11) {
         await db.from("es_rooms").update({ status: "finished", updated_at: new Date().toISOString() }).eq("id", roomId);
       } else {
         await db.from("es_rooms").update({ current_question_index: room.current_question_index + 1, question_started_at: new Date().toISOString(), answer_revealed: false, updated_at: new Date().toISOString() }).eq("id", roomId);
