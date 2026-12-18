@@ -12,10 +12,11 @@ https://dailyremindershop.github.io/explore-sleep/
 - QR code pour rejoindre depuis un téléphone
 - Pseudos participants
 - Synchronisation de la salle par Supabase Realtime Broadcast
-- 15 questions avec quatre propositions
+- 12 questions avec quatre propositions
 - Réponses enregistrées côté serveur
 - Calcul du score selon la justesse et la rapidité
-- Révélation de la bonne réponse et explication
+- Révélation de la bonne réponse, explication et source documentaire
+- Podium final des trois premiers
 - Classement final
 
 ## Architecture
