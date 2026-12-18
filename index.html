@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b2c">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f4eb">
 <meta name="description" content="Explore Sleep — le quiz collectif pour mieux comprendre le sommeil.">
 <title>Explore Sleep — Le quiz du sommeil</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css">
@@ -11,19 +11,30 @@
 <main>
 <section class="hero" id="home">
 <div class="eyebrow"><span class="pulse"></span> COMPRENDRE LE SOMMEIL, AUTREMENT</div>
-<h1>Le sommeil.<br><em>On en parle ?</em></h1>
-<p class="intro">Un quiz collectif pour tester ses intuitions, découvrir ce que dit la science et repartir avec quelques idées reçues en moins.</p>
+<div class="hero-layout"><div class="hero-copy"><h1>Le sommeil.<br><em>On en parle ?</em></h1>
+<p class="intro">Un quiz collectif pour tester ses intuitions, découvrir ce que dit la science et repartir avec quelques idées reçues en moins.</p></div>
+<div class="hero-illustration" aria-hidden="true">
+<svg viewBox="0 0 360 300" role="img">
+<defs><linearGradient id="moonGlow" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe29a"/><stop offset="1" stop-color="#ff9d87"/></linearGradient><linearGradient id="orb" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b9aaff"/><stop offset="1" stop-color="#79d7df"/></linearGradient></defs>
+<circle cx="185" cy="145" r="115" fill="#e7e1d3"/><circle cx="185" cy="145" r="91" fill="url(#orb)" opacity=".9"/>
+<path d="M225 64c-33 10-53 45-43 80 10 34 44 54 78 44-18 29-56 43-91 31-42-14-65-59-51-101 13-38 58-62 107-54z" fill="url(#moonGlow)"/>
+<path d="M52 204c16-23 51-25 69-5 17-28 60-22 68 10 29-5 47 28 31 51H65c-25-10-28-39-13-56z" fill="#fffdf7" stroke="#24354c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M88 228h76" stroke="#24354c" stroke-width="3" stroke-linecap="round"/><path d="M106 216q8 8 16 0" fill="none" stroke="#24354c" stroke-width="3" stroke-linecap="round"/>
+<path d="M275 52l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#f3a18d"/><path d="M64 76l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#b9aaff"/>
+<circle cx="285" cy="203" r="8" fill="#d8f36a"/><circle cx="79" cy="153" r="5" fill="#f3a18d"/>
+<path d="M253 250q22-23 44 0" fill="none" stroke="#24354c" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 7"/>
+</svg><span class="illustration-note">A LITTLE MORE SLEEP LITERACY</span></div></div>
 <div class="mode-grid">
 <button class="mode-card" id="host-mode"><span class="mode-icon">↗</span><span class="mode-title">Animer une partie</span><span class="mode-copy">Créer une session et afficher les questions sur grand écran.</span><span class="mode-arrow">Créer une salle →</span></button>
 <button class="mode-card" id="join-mode"><span class="mode-icon">＋</span><span class="mode-title">Rejoindre une partie</span><span class="mode-copy">Entrer un code pour participer depuis son téléphone.</span><span class="mode-arrow">Rejoindre →</span></button>
 </div>
-<div class="hero-foot"><span>15 QUESTIONS</span><span>TOUS PUBLICS</span><span>ENV. 10 MIN</span></div>
+<div class="hero-foot"><span>12 QUESTIONS</span><span>TOUS PUBLICS</span><span>ENV. 8 MIN</span></div>
 </section>
 
 <section class="panel hidden" id="host-panel">
 <button class="back-link" data-home>← Accueil</button><div class="eyebrow">ESPACE ANIMATEUR</div><h2>La salle est à vous.</h2><p class="muted">Partagez le code ou le QR code. Les participants peuvent rejoindre depuis leur téléphone.</p>
 <div class="room-card"><div><span class="small-label">CODE DE LA PARTIE</span><div class="pin" id="room-pin">------</div></div><div id="qr-code" class="qr-box"></div></div>
-<div class="host-stats"><div><strong id="player-count">0</strong><span>participants</span></div><div><strong>15</strong><span>questions</span></div><div><strong>10 min</strong><span>durée estimée</span></div></div>
+<div class="host-stats"><div><strong id="player-count">0</strong><span>participants</span></div><div><strong>12</strong><span>questions</span></div><div><strong>8 min</strong><span>durée estimée</span></div></div>
 <div id="host-players" class="player-list"></div>
 <button class="button primary wide" id="start-quiz" disabled>En attente des participants…</button>
 <p class="notice">Le code reste valable tant que cette salle est ouverte. Ne partagez pas le lien animateur.</p>
@@ -40,7 +51,7 @@
 </section>
 
 <section class="panel hidden" id="host-game">
-<div class="quiz-top"><span class="eyebrow" id="host-category">LES BASES</span><span class="counter" id="host-counter">01 / 15</span></div><div class="progress"><span id="host-progress"></span></div>
+<div class="quiz-top"><span class="eyebrow" id="host-category">LES BASES</span><span class="counter" id="host-counter">01 / 12</span></div><div class="progress"><span id="host-progress"></span></div>
 <h2 id="host-question"></h2><div class="answers" id="host-options"></div>
 <div class="host-live"><span><strong id="answer-count">0</strong> réponses reçues</span><span id="host-player-total">0 participants</span></div>
 <div class="feedback" id="host-explanation" hidden></div>
@@ -53,8 +64,9 @@
 <div class="feedback hidden" id="player-feedback"></div><p class="notice" id="player-waiting" hidden>Réponse enregistrée. Attendez la suite sur cet écran.</p>
 </section>
 
-<section class="panel hidden" id="result-panel">
-<div class="eyebrow">PARTIE TERMINÉE</div><h2>Bien joué.</h2><p class="muted">Voici le classement final.</p><div class="leaderboard" id="final-leaderboard"></div><button class="button primary" id="back-home">Retour à l'accueil</button>
+<section class="panel hidden result-panel" id="result-panel">
+<div class="result-intro"><div class="eyebrow">PARTIE TERMINÉE</div><div class="result-art" aria-hidden="true">✦</div><h2>Une nuit bien remplie.</h2><p class="muted">Voici celles et ceux qui ont brillé aujourd'hui.</p></div>
+<div class="podium" id="final-podium"></div><div class="leaderboard-rest" id="final-leaderboard"></div><button class="button primary" id="back-home">Retour à l'accueil</button>
 </section>
 </main>
 <footer><span>EXPLORE SLEEP</span><span>Une expérience de culture sommeil</span></footer>
