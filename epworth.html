@@ -3,40 +3,76 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14213d">
-<title>Échelle de somnolence d’Epworth</title>
+<title>Échelle de somnolence d’Epworth — SOMA REVUE</title>
 <style>
-:root{--navy:#14213d;--ink:#172033;--muted:#667085;--paper:#f7f5ef;--line:#e4e1d8;--lime:#d5ef75}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:760px;margin:auto;padding:28px 18px 56px}.top{color:var(--muted);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}
-h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.04;letter-spacing:-.045em;color:var(--navy);margin:14px 0}
-.lead{color:#4d5668;max-width:60ch}.notice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:22px 0}
-.question{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
-.qtitle{font-weight:650;margin:0 0 12px}.num{color:#778197;font-size:.78rem;letter-spacing:.1em}
-.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-label.opt{border:1px solid var(--line);border-radius:11px;padding:11px 10px;display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:.9rem}
-label.opt:has(input:checked){border-color:var(--navy);background:#f0f3f8}
-input{accent-color:var(--navy);margin-top:4px}
-button{border:0;border-radius:999px;background:var(--navy);color:white;padding:14px 22px;font-weight:650;font-size:1rem;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
-.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
-#result{display:none;background:var(--navy);color:#fff;border-radius:20px;padding:22px;margin-top:22px}
-#score{font-size:3.4rem;line-height:1;font-weight:750;letter-spacing:-.05em}
-#interpretation{font-size:1.1rem;font-weight:650;margin:10px 0}
-.small{font-size:.84rem;color:var(--muted)}#result .small{color:#d5dbe6}
-footer{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;color:var(--muted);font-size:.82rem}
-@media(max-width:480px){.options{grid-template-columns:1fr}}
-</style></head>
+:root{--navy:#14213d;--ink:#172033;--muted:#687386;--paper:#f6f4ee;--line:#e4e1d8;--lime:#d8ed83;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(100% - 32px,720px);margin:auto;padding:25px 0 54px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}
+.brand{font-weight:800;color:var(--navy);letter-spacing:.08em}
+.pill{border:1px solid var(--line);border-radius:30px;padding:6px 10px;letter-spacing:.04em}
+.hero{padding:42px 0 24px}
+.eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#69758a;font-weight:700}
+h1{font-size:clamp(2.35rem,8vw,4.2rem);line-height:.98;letter-spacing:-.06em;color:var(--navy);margin:13px 0 17px;max-width:620px}
+.lead{font-size:1.08rem;color:#4f5b70;max-width:570px;margin:0}
+.intro{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:var(--navy);color:white;padding:20px;border-radius:20px;margin:20px 0 24px}
+.intro strong{display:block;font-size:1rem;margin-bottom:5px}.intro p{margin:0;color:#dce2ed;font-size:.91rem}
+.mark{width:54px;height:54px;border-radius:50%;background:var(--lime);color:var(--navy);display:grid;place-items:center;font-size:1.35rem;font-weight:800}
+.progress-head{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;color:var(--muted);margin:20px 2px 9px}
+.track{height:7px;background:#e6e3db;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:var(--navy);border-radius:20px;transition:width .25s ease}
+.question{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,32px);margin-top:16px;box-shadow:0 8px 30px rgba(20,33,61,.045)}
+.qmeta{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:#7a8495;font-weight:700}
+.qtitle{font-size:clamp(1.25rem,4vw,1.65rem);line-height:1.25;letter-spacing:-.025em;font-weight:680;margin:15px 0 22px;color:var(--navy)}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px 13px;cursor:pointer;min-height:70px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#9aa5b7}.opt:has(input:checked){border:1.5px solid var(--navy);background:#f1f3f7}
+.opt input{width:19px;height:19px;accent-color:var(--navy);flex:none}
+.opt span{font-size:.91rem;line-height:1.3}.opt b{display:block;color:var(--navy);font-size:.83rem;margin-bottom:3px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0}
+button{border:0;border-radius:999px;padding:13px 21px;font:inherit;font-weight:680;cursor:pointer}
+.primary{background:var(--navy);color:white;min-width:145px}.secondary{background:transparent;color:var(--navy);border:1px solid var(--line)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.helper{text-align:center;color:var(--muted);font-size:.82rem;margin:16px 0 0}
+#result{display:none;background:var(--navy);color:white;border-radius:24px;padding:clamp(23px,6vw,36px);margin-top:20px}
+.result-kicker{font-size:.76rem;letter-spacing:.14em;color:#d4dceb;text-transform:uppercase;font-weight:700}
+.scoreline{display:flex;align-items:baseline;gap:8px;margin:13px 0 8px}.score{font-size:clamp(3.8rem,14vw,5.5rem);line-height:1;font-weight:800;letter-spacing:-.07em}.outof{color:#d4dceb}
+#interpretation{font-size:1.22rem;font-weight:700;margin:15px 0 8px}#detail{color:#e0e5ee;margin:0}
+.scale{height:9px;border-radius:20px;background:#526079;margin:23px 0 8px;overflow:hidden}.scale span{display:block;height:100%;background:var(--lime);border-radius:20px}
+.scale-labels{display:flex;justify-content:space-between;font-size:.75rem;color:#d4dceb}
+.caution{border-top:1px solid #536078;margin-top:22px;padding-top:16px;color:#d4dceb;font-size:.84rem}
+.result-actions{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}.result-actions button{background:white;color:var(--navy)}
+footer{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;color:var(--muted);font-size:.8rem}
+@media(max-width:520px){.options{grid-template-columns:1fr}.intro{grid-template-columns:1fr auto}.opt{min-height:60px}.hero{padding-top:32px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
 <body><main>
-<div class="top">SOMA REVUE · OUTIL PATIENT</div>
+<header><span class="brand">SOMA REVUE</span><span class="pill">Questionnaire sommeil</span></header>
+<section class="hero">
+<div class="eyebrow">Mieux comprendre votre sommeil</div>
 <h1>Échelle de somnolence d’Epworth</h1>
-<p class="lead">Dans votre vie quotidienne, quelle est la probabilité que vous somnoliez ou vous endormiez dans les situations suivantes ?</p>
-<div class="notice"><strong>Consigne</strong><br>Pour chaque situation, choisissez la réponse qui correspond le mieux à votre risque habituel de somnoler au cours des derniers mois. Même si vous n’avez pas vécu certaines situations récemment, essayez d’imaginer comment vous réagiriez.</div>
-<form id="ess">
+<p class="lead">Évaluez votre tendance à somnoler dans différentes situations de la vie quotidienne. Il n’y a pas de bonne ou de mauvaise réponse : choisissez celle qui vous correspond.</p>
+</section>
+<section class="intro">
+<div><strong>Quelques minutes pour faire le point.</strong><p>8 situations · 4 réponses possibles · Un score calculé à la fin.</p></div><div class="mark" aria-hidden="true">ESS</div>
+</section>
+<div class="progress-head"><span id="step-label">Situation 1 sur 8</span><span id="progress-label">0 %</span></div>
+<div class="track" role="progressbar" aria-label="Progression du questionnaire" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progress-track"><div class="bar" id="bar"></div></div>
+<form id="ess" novalidate>
 <div id="questions"></div>
-<div class="actions"><button id="submit" type="submit" disabled>Calculer mon score</button><span class="small" id="progress">0 / 8 réponses</span></div>
+<div class="nav"><button type="button" class="secondary" id="prev" disabled>Précédent</button><button type="button" class="primary" id="next" disabled>Continuer</button></div>
+<p class="helper" id="helper">Sélectionnez une réponse pour continuer.</p>
 </form>
-<section id="result" aria-live="polite"><div class="small">VOTRE SCORE D’EPWORTH</div><div id="score"></div><div id="interpretation"></div><p id="detail"></p><p class="small">Ce questionnaire est un outil d’évaluation de la somnolence subjective. Le résultat ne constitue pas un diagnostic et doit être interprété dans le contexte clinique.</p><button type="button" id="reset" style="background:#fff;color:#14213d">Recommencer</button></section>
-<footer>Échelle d’Epworth (Epworth Sleepiness Scale, ESS). Huit situations, chacune cotée de 0 à 3 ; score total de 0 à 24. Les réponses ne sont ni enregistrées ni transmises par cette page.</footer>
+<section id="result" aria-live="polite">
+<div class="result-kicker">Votre score d’Epworth</div>
+<div class="scoreline"><span class="score" id="score">0</span><span class="outof">/ 24 points</span></div>
+<div id="interpretation"></div><p id="detail"></p>
+<div class="scale"><span id="scale-fill"></span></div><div class="scale-labels"><span>0</span><span>24</span></div>
+<div class="caution">Ce questionnaire mesure la somnolence subjective. Le score ne constitue pas un diagnostic et ne remplace pas l’évaluation par un professionnel de santé. Un score bas n’exclut pas à lui seul un trouble du sommeil.</div>
+<div class="result-actions"><button type="button" id="edit">Modifier mes réponses</button><button type="button" id="reset">Recommencer</button></div>
+</section>
+<footer>Échelle de somnolence d’Epworth (Epworth Sleepiness Scale, ESS). 8 items cotés de 0 à 3 ; score total de 0 à 24. Les réponses restent dans votre navigateur : elles ne sont ni enregistrées ni transmises par cette page.</footer>
 </main>
 <script>
 const items=[
@@ -50,15 +86,38 @@ const items=[
 "Dans une voiture, à l’arrêt quelques minutes dans un embouteillage"
 ];
 const choices=["Ne somnolerait jamais","Faible risque de somnoler","Risque modéré de somnoler","Risque élevé de somnoler"];
-const root=document.getElementById('questions');
+const root=document.getElementById('questions');let current=0;const answers=Array(8).fill(null);
 items.forEach((q,i)=>{
- const el=document.createElement('section');el.className='question';
- const title=document.createElement('p');title.className='qtitle';title.innerHTML='<span class="num">SITUATION '+String(i+1).padStart(2,'0')+'</span><br>'+q;el.append(title);
+ const el=document.createElement('section');el.className='question';el.hidden=true;el.id='question-'+i;
+ const meta=document.createElement('div');meta.className='qmeta';meta.textContent='Situation '+String(i+1).padStart(2,'0');
+ const title=document.createElement('h2');title.className='qtitle';title.textContent=q;
  const opts=document.createElement('div');opts.className='options';
- choices.forEach((c,v)=>{const label=document.createElement('label');label.className='opt';const input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=v;input.addEventListener('change',update);const span=document.createElement('span');span.textContent=v+' — '+c;label.append(input,span);opts.append(label)});
- el.append(opts);root.append(el);
+ choices.forEach((c,v)=>{const label=document.createElement('label');label.className='opt';const input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=v;input.addEventListener('change',()=>{answers[i]=v;render()});const span=document.createElement('span');const strong=document.createElement('b');strong.textContent=v+' point'+(v>1?'s':'');span.append(strong,document.createTextNode(c));label.append(input,span);opts.append(label)});
+ el.append(meta,title,opts);root.append(el);
 });
-function update(){const n=document.querySelectorAll('#ess input:checked').length;document.getElementById('progress').textContent=n+' / 8 réponses';document.getElementById('submit').disabled=n!==8}
-document.getElementById('ess').addEventListener('submit',e=>{e.preventDefault();const vals=items.map((_,i)=>Number(document.querySelector('input[name=q'+i+']:checked').value));const sum=vals.reduce((a,b)=>a+b,0);document.getElementById('score').textContent=sum+' / 24';document.getElementById('interpretation').textContent=sum>=11?'Somnolence diurne excessive possible':'Score dans la zone habituellement considérée comme non élevée';document.getElementById('detail').textContent=sum>=11?'Un score supérieur à 10 suggère une somnolence diurne excessive et mérite une discussion avec un professionnel de santé.':'Un score inférieur ou égal à 10 n’exclut pas à lui seul un trouble du sommeil. À interpréter avec les symptômes et le contexte clinique.';document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'})});
-document.getElementById('reset').addEventListener('click',()=>{document.getElementById('ess').reset();document.getElementById('result').style.display='none';update();window.scrollTo({top:0,behavior:'smooth'})});
+function render(){
+ items.forEach((_,i)=>{document.getElementById('question-'+i).hidden=i!==current;const input=document.querySelector('input[name=q'+i+'][value="'+answers[i]+'"]');if(input)input.checked=true});
+ const done=answers.filter(v=>v!==null).length;
+ document.getElementById('step-label').textContent='Situation '+(current+1)+' sur 8';
+ document.getElementById('progress-label').textContent=Math.round(done/8*100)+' %';
+ document.getElementById('bar').style.width=(done/8*100)+'%';
+ document.getElementById('progress-track').setAttribute('aria-valuenow',done);
+ document.getElementById('prev').disabled=current===0;
+ document.getElementById('next').disabled=answers[current]===null;
+ document.getElementById('next').textContent=current===7?'Voir mon score':'Continuer';
+ document.getElementById('helper').textContent=answers[current]===null?'Sélectionnez une réponse pour continuer.':'Réponse enregistrée pour cette situation.';
+}
+function showResult(){
+ const sum=answers.reduce((a,b)=>a+b,0);
+ document.getElementById('score').textContent=sum;
+ document.getElementById('interpretation').textContent=sum>=11?'Score évocateur d’une somnolence diurne excessive':'Score dans la plage habituellement considérée comme non élevée';
+ document.getElementById('detail').textContent=sum>=11?'Un score supérieur à 10 invite à approfondir la somnolence ressentie avec un professionnel de santé.':'Un score inférieur ou égal à 10 ne permet pas d’exclure un trouble du sommeil. Le résultat s’interprète avec vos symptômes et votre contexte.';
+ document.getElementById('scale-fill').style.width=(sum/24*100)+'%';
+ document.getElementById('ess').style.display='none';document.querySelector('.progress-head').style.display='none';document.querySelector('.track').style.display='none';document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('prev').addEventListener('click',()=>{if(current>0){current--;render()}});
+document.getElementById('next').addEventListener('click',()=>{if(answers[current]===null)return;if(current<7){current++;render()}else showResult()});
+document.getElementById('edit').addEventListener('click',()=>{document.getElementById('result').style.display='none';document.getElementById('ess').style.display='block';document.querySelector('.progress-head').style.display='flex';document.querySelector('.track').style.display='block';current=0;render();window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('reset').addEventListener('click',()=>{answers.fill(null);current=0;document.getElementById('result').style.display='none';document.getElementById('ess').style.display='block';document.querySelector('.progress-head').style.display='flex';document.querySelector('.track').style.display='block';render();window.scrollTo({top:0,behavior:'smooth'})});
+render();
 </script></body></html>
